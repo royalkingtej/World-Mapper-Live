@@ -8,7 +8,8 @@ export type DrivingState =
   | "yielding"     // stopped, waiting for car ahead to move
   | "red_light"    // stopped at red traffic light
   | "ped_yield"    // stopped for crossing pedestrian
-  | "convoy";      // following group convoy
+  | "convoy"       // following group convoy
+  | "emergency";   // emergency stop due to near-miss
 
 export interface CPMetrics {
   w: number;
@@ -26,16 +27,20 @@ export interface Vehicle {
   x: number;
   y: number;
   angle: number;
-  speed: number;          // current effective speed (can be < maxSpeed)
-  maxSpeed: number;       // baseline cruising speed
+  speed: number;
+  maxSpeed: number;
   type: VehicleType;
   groupId: string | null;
   pathIndex: number;
   path: { x: number; y: number }[];
   perceptionRadius: number;
   drivingState: DrivingState;
-  yieldingFor: string | null;  // vehicle/ped id we are yielding for
-  hazardFlash: boolean;        // hazard lights blinking
+  yieldingFor: string | null;
+  hazardFlash: boolean;
+  // ── Near-miss / V2V warning fields ──────────────────────────────────────
+  nearMissAlert: number;    // ticks remaining of near-miss alert (0 = none)
+  v2wWarning: number;       // ticks remaining of received V2V warning (0 = none)
+  v2wFromId: string | null; // which vehicle broadcasted the warning
   telemetry: {
     velocity: number;
     heading: number;
@@ -56,11 +61,24 @@ export interface Pedestrian {
   vy: number;
   phase: "waiting" | "crossing" | "done";
   waitTimer: number;
-  crosswalkX: number;  // start X of crosswalk
-  crosswalkY: number;  // start Y of crosswalk
+  crosswalkX: number;
+  crosswalkY: number;
   endX: number;
   endY: number;
   color: string;
+}
+
+/** A V2V danger broadcast emitted when two vehicles nearly collide */
+export interface DangerBroadcast {
+  id: string;
+  originId: string;       // vehicle that sent the broadcast
+  partnerId: string;      // the other vehicle in the near-miss
+  x: number;              // midpoint X of the incident
+  y: number;              // midpoint Y of the incident
+  createdTick: number;
+  maxAge: number;         // ticks until the broadcast expires
+  range: number;          // V2V broadcast radius (pixels)
+  severity: "warning" | "critical";
 }
 
 export interface AVGGroup {
@@ -118,6 +136,8 @@ export interface SimulationState {
   trafficLights: TrafficLight[];
   cpLinks: CPLink[];
   joinEvents: JoinEvent[];
+  dangerBroadcasts: DangerBroadcast[];
+  nearMissCount: number;   // lifetime counter shown in UI
   running: boolean;
   speed: number;
   selectedVehicleId: string | null;
