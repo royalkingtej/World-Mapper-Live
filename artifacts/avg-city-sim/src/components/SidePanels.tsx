@@ -7,66 +7,55 @@ function CPFPanel() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d") as CanvasRenderingContext2D | null;
     if (!ctx) return;
-    ctx.clearRect(0, 0, 224, 120);
-    ctx.fillStyle = "#f0f8ff";
-    ctx.fillRect(0, 0, 224, 120);
+    const c = ctx;
+    c.clearRect(0, 0, 224, 120);
+    c.fillStyle = "#f0f8ff";
+    c.fillRect(0, 0, 224, 120);
 
     // Vehicle icons
     function drawVeh(x: number, y: number, color: string, label: string) {
-      ctx.save();
-      ctx.fillStyle = color;
-      ctx.strokeStyle = "#333";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      (ctx as CanvasRenderingContext2D).roundRect(x - 16, y - 10, 32, 20, 3);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = "#fff";
-      ctx.font = "bold 9px 'Inter', sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(label, x, y);
-      ctx.restore();
+      c.save();
+      c.fillStyle = color;
+      c.strokeStyle = "#333";
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.roundRect(x - 16, y - 10, 32, 20, 3);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#fff";
+      c.font = "bold 9px 'Inter', sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText(label, x, y);
+      c.restore();
     }
 
     drawVeh(38, 60, "#1565c0", "AVG");
     drawVeh(190, 35, "#555", "v");
     drawVeh(190, 90, "#1565c0", "vⱼ");
 
-    // Arrows with labels
-    type Arrow = { x1: number; y1: number; x2: number; y2: number; label: string; color: string; curved?: boolean };
+    type Arrow = { x1: number; y1: number; x2: number; y2: number; label: string; color: string };
     const arrows: Arrow[] = [
-      { x1: 55, y1: 52, x2: 172, y2: 36, label: "Agree", color: "#2196F3" },
-      { x1: 55, y1: 60, x2: 172, y2: 44, label: "Join", color: "#4CAF50" },
-      { x1: 174, y1: 60, x2: 55, y2: 64, label: "Join", color: "#4CAF50" },
+      { x1: 55, y1: 52, x2: 172, y2: 36, label: "Agree",  color: "#2196F3" },
+      { x1: 55, y1: 60, x2: 172, y2: 44, label: "Join",   color: "#4CAF50" },
+      { x1: 174, y1: 60, x2: 55, y2: 64, label: "Join",   color: "#4CAF50" },
       { x1: 172, y1: 90, x2: 55, y2: 70, label: "Refuse", color: "#F44336" },
     ];
 
     for (const a of arrows) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(a.x1, a.y1);
-      ctx.lineTo(a.x2, a.y2);
-      ctx.strokeStyle = a.color;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+      c.save();
+      c.beginPath(); c.moveTo(a.x1, a.y1); c.lineTo(a.x2, a.y2);
+      c.strokeStyle = a.color; c.lineWidth = 1.5; c.stroke();
       const angle = Math.atan2(a.y2 - a.y1, a.x2 - a.x1);
-      ctx.beginPath();
-      ctx.moveTo(a.x2, a.y2);
-      ctx.lineTo(a.x2 - 8 * Math.cos(angle - 0.4), a.y2 - 8 * Math.sin(angle - 0.4));
-      ctx.lineTo(a.x2 - 8 * Math.cos(angle + 0.4), a.y2 - 8 * Math.sin(angle + 0.4));
-      ctx.closePath();
-      ctx.fillStyle = a.color;
-      ctx.fill();
-      const mx = (a.x1 + a.x2) / 2;
-      const my = (a.y1 + a.y2) / 2 - 8;
-      ctx.font = "italic 9px 'Inter', sans-serif";
-      ctx.fillStyle = a.color;
-      ctx.textAlign = "center";
-      ctx.fillText(a.label, mx, my);
-      ctx.restore();
+      c.beginPath(); c.moveTo(a.x2, a.y2);
+      c.lineTo(a.x2 - 8 * Math.cos(angle - 0.4), a.y2 - 8 * Math.sin(angle - 0.4));
+      c.lineTo(a.x2 - 8 * Math.cos(angle + 0.4), a.y2 - 8 * Math.sin(angle + 0.4));
+      c.closePath(); c.fillStyle = a.color; c.fill();
+      c.font = "italic 9px 'Inter', sans-serif"; c.fillStyle = a.color; c.textAlign = "center";
+      c.fillText(a.label, (a.x1 + a.x2) / 2, (a.y1 + a.y2) / 2 - 8);
+      c.restore();
     }
   }, []);
 
@@ -217,81 +206,45 @@ function CPPanel() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d") as CanvasRenderingContext2D | null;
     if (!ctx) return;
-    ctx.clearRect(0, 0, 224, 120);
-    ctx.fillStyle = "#fff0f8";
-    ctx.fillRect(0, 0, 224, 120);
+    const c = ctx;
+    c.clearRect(0, 0, 224, 120);
+    c.fillStyle = "#fff0f8";
+    c.fillRect(0, 0, 224, 120);
 
     function drawVeh(x: number, y: number, color: string, label: string) {
-      ctx.save();
-      ctx.fillStyle = color;
-      ctx.strokeStyle = "#333";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      (ctx as CanvasRenderingContext2D).roundRect(x - 16, y - 10, 32, 20, 3);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = "#fff";
-      ctx.font = "bold 9px 'Inter', sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(label, x, y);
-      ctx.restore();
+      c.save();
+      c.fillStyle = color; c.strokeStyle = "#333"; c.lineWidth = 1.5;
+      c.beginPath(); c.roundRect(x - 16, y - 10, 32, 20, 3);
+      c.fill(); c.stroke();
+      c.fillStyle = "#fff"; c.font = "bold 9px 'Inter', sans-serif";
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(label, x, y); c.restore();
     }
 
     drawVeh(45, 60, "#1565c0", "vᵢ");
     drawVeh(180, 60, "#555", "vⱼ");
 
-    // w(v) arc top — perception contribution
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(112, 55, 52, Math.PI * 1.08, Math.PI * 1.92, false);
-    ctx.strokeStyle = "#e91e8c";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.font = "10px 'Inter', sans-serif";
-    ctx.fillStyle = "#e91e8c";
-    ctx.textAlign = "center";
-    ctx.fillText("w(v)", 112, 5);
-    // arrowhead
-    ctx.beginPath();
-    ctx.moveTo(165, 47);
-    ctx.lineTo(160, 53);
-    ctx.lineTo(168, 55);
-    ctx.closePath();
-    ctx.fillStyle = "#e91e8c";
-    ctx.fill();
-    ctx.restore();
+    c.save();
+    c.beginPath(); c.arc(112, 55, 52, Math.PI * 1.08, Math.PI * 1.92, false);
+    c.strokeStyle = "#e91e8c"; c.lineWidth = 2; c.stroke();
+    c.font = "10px 'Inter', sans-serif"; c.fillStyle = "#e91e8c"; c.textAlign = "center";
+    c.fillText("w(v)", 112, 5);
+    c.beginPath(); c.moveTo(165, 47); c.lineTo(160, 53); c.lineTo(168, 55);
+    c.closePath(); c.fillStyle = "#e91e8c"; c.fill(); c.restore();
 
-    // r(v) arc bottom — perception requirement
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(112, 65, 52, Math.PI * 0.08, Math.PI * 0.92, false);
-    ctx.strokeStyle = "#9c27b0";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.font = "10px 'Inter', sans-serif";
-    ctx.fillStyle = "#9c27b0";
-    ctx.textAlign = "center";
-    ctx.fillText("r(v)", 112, 117);
-    // arrowhead
-    ctx.beginPath();
-    ctx.moveTo(57, 75);
-    ctx.lineTo(52, 70);
-    ctx.lineTo(60, 67);
-    ctx.closePath();
-    ctx.fillStyle = "#9c27b0";
-    ctx.fill();
-    ctx.restore();
+    c.save();
+    c.beginPath(); c.arc(112, 65, 52, Math.PI * 0.08, Math.PI * 0.92, false);
+    c.strokeStyle = "#9c27b0"; c.lineWidth = 2; c.stroke();
+    c.font = "10px 'Inter', sans-serif"; c.fillStyle = "#9c27b0"; c.textAlign = "center";
+    c.fillText("r(v)", 112, 117);
+    c.beginPath(); c.moveTo(57, 75); c.lineTo(52, 70); c.lineTo(60, 67);
+    c.closePath(); c.fillStyle = "#9c27b0"; c.fill(); c.restore();
 
-    // cᵢⱼ label
-    ctx.save();
-    ctx.font = "italic 10px 'Inter', sans-serif";
-    ctx.fillStyle = "#333";
-    ctx.textAlign = "center";
-    ctx.fillText("cᵢⱼ = Σ rᵢ(x)·wⱼ(z)", 112, 60);
-    ctx.restore();
+    c.save();
+    c.font = "italic 10px 'Inter', sans-serif"; c.fillStyle = "#333"; c.textAlign = "center";
+    c.fillText("cᵢⱼ = Σ rᵢ(x)·wⱼ(z)", 112, 60); c.restore();
   }, []);
 
   return (
