@@ -1,58 +1,47 @@
 export function Legend() {
   return (
     <div className="legend">
-      <div className="legend-items">
-        <LegendItem
-          icon={<Arrow color="#dc2626" />}
-          label="Perception requirement"
-        />
-        <LegendItem
-          icon={<Arrow color="#16a34a" />}
-          label="Perception contribution"
-        />
-        <LegendItem
-          icon={<BlueCircle />}
-          label="Pre-perception area"
-        />
-        <LegendItem
-          icon={<PedestrianIcon />}
-          label="Pedestrian"
-        />
+      <div className="legend-row">
+        <LegendItem icon={<Arrow color="#dc2626" dashed />} label="Perception requirement" />
+        <LegendItem icon={<Arrow color="#16a34a" dashed />} label="Perception contribution" />
+        <LegendItem icon={<BlueCircle />} label="Pre-perception area" />
+        <LegendItem icon={<PedestrianIcon />} label="Pedestrian" />
       </div>
-      <div className="legend-items">
-        <LegendItem
-          icon={<CarIcon type="autonomous" />}
-          label="Autonomous vehicle"
-        />
-        <LegendItem
-          icon={<CarIcon type="manned" />}
-          label="Manned vehicle"
-        />
-        <LegendItem
-          icon={<span className="text-gray-600 text-xs font-bold">ı</span>}
-          label="Contributions in papers"
-        />
+      <div className="legend-row">
+        <LegendItem icon={<CarIcon type="autonomous" />} label="Autonomous vehicle" />
+        <LegendItem icon={<CarIcon type="manned" />} label="Manned vehicle" />
+        <LegendItem icon={<GridIcon />} label="Perception grid (green/red/yellow)" />
+        <LegendItem icon={<span className="contrib-marker">ı</span>} label="Contributions in papers" />
       </div>
       <div className="fig-caption">
-        Fig. 1. &nbsp; AVGs and their contributed perception in an open scene.
+        Fig. 1. &nbsp; AVGs and their contributed perception in an open scene. &nbsp;
+        <span className="paper-ref">IEEE TITS Vol.26 No.11, Nov 2025</span>
       </div>
     </div>
   );
 }
 
-function Arrow({ color }: { color: string }) {
+function Arrow({ color, dashed }: { color: string; dashed?: boolean }) {
   return (
-    <svg width="28" height="10" viewBox="0 0 28 10">
-      <line x1="0" y1="5" x2="22" y2="5" stroke={color} strokeWidth="2" />
-      <polygon points="22,2 28,5 22,8" fill={color} />
+    <svg width="30" height="12" viewBox="0 0 30 12">
+      <line
+        x1="0" y1="6" x2="23" y2="6"
+        stroke={color} strokeWidth="2"
+        strokeDasharray={dashed ? "4 3" : "none"}
+      />
+      <polygon points="22,3 29,6 22,9" fill={color} />
     </svg>
   );
 }
 
 function BlueCircle() {
   return (
-    <svg width="20" height="14" viewBox="0 0 20 14">
-      <ellipse cx="10" cy="7" rx="9" ry="5" fill="rgba(100,200,255,0.25)" stroke="rgba(100,180,255,0.7)" strokeWidth="1.5" />
+    <svg width="24" height="14" viewBox="0 0 24 14">
+      <ellipse cx="12" cy="7" rx="11" ry="6"
+        fill="rgba(100,200,255,0.2)"
+        stroke="rgba(100,200,255,0.7)"
+        strokeWidth="1.5"
+      />
     </svg>
   );
 }
@@ -71,13 +60,30 @@ function PedestrianIcon() {
 }
 
 function CarIcon({ type }: { type: "autonomous" | "manned" }) {
-  const fill = type === "autonomous" ? "#1a6fba" : "#555";
-  const stroke = type === "autonomous" ? "#0a4f8a" : "#333";
+  const fill = type === "autonomous" ? "#1565c0" : "#555";
+  const rfill = type === "autonomous" ? "#42a5f5" : "#888";
   return (
-    <svg width="22" height="16" viewBox="0 0 22 16">
-      <rect x="1" y="3" width="20" height="12" rx="2" fill={fill} stroke={stroke} strokeWidth="1" />
-      <rect x="3" y="1" width="16" height="8" rx="1" fill={type === "autonomous" ? "#3a9fe8" : "#888"} />
-      {type === "autonomous" && <circle cx="11" cy="3" r="2.5" fill="#7fd4ff" />}
+    <svg width="24" height="16" viewBox="0 0 24 16">
+      <rect x="1" y="3" width="22" height="12" rx="2" fill={fill} stroke={fill === "#1565c0" ? "#0d47a1" : "#333"} strokeWidth="1" />
+      <rect x="3" y="1" width="18" height="9" rx="1.5" fill={rfill} />
+      {type === "autonomous" && <circle cx="12" cy="4" r="2.5" fill="#90caf9" />}
+    </svg>
+  );
+}
+
+function GridIcon() {
+  return (
+    <svg width="24" height="16" viewBox="0 0 24 16">
+      {[0, 8, 16].map((x) =>
+        [0, 8].map((y) => (
+          <rect
+            key={`${x}-${y}`}
+            x={x} y={y} width={7} height={7}
+            fill={x === 0 && y === 0 ? "rgba(220,50,50,0.4)" : x === 8 && y === 8 ? "rgba(255,200,0,0.4)" : "rgba(0,200,80,0.35)"}
+            stroke="rgba(0,0,0,0.1)" strokeWidth="0.5"
+          />
+        ))
+      )}
     </svg>
   );
 }
