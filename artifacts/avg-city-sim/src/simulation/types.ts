@@ -2,16 +2,23 @@ export type VehicleType = "autonomous" | "manned";
 export type TrafficState = "red" | "yellow" | "green";
 export type JoinState = "none" | "request" | "agree" | "refuse";
 export type CPLinkType = "req" | "contrib";
+export type DrivingState =
+  | "moving"       // normal cruising
+  | "braking"      // slowing for car ahead
+  | "yielding"     // stopped, waiting for car ahead to move
+  | "red_light"    // stopped at red traffic light
+  | "ped_yield"    // stopped for crossing pedestrian
+  | "convoy";      // following group convoy
 
 export interface CPMetrics {
-  w: number;     // perception contribution w(v)
-  r: number;     // perception requirement r(v)
-  chi: number;   // χ_ij interruption probability
-  delta: number; // δ_ij perception transmission throughput (Mbps)
-  kappa: number; // κ_ij reliability rate [0,1]
-  phi: number;   // ϕ_ij time delay (ms)
-  xi: number;    // ξ_ij efficiency (ms)
-  tau: number;   // τ_ij duration (s)
+  w: number;
+  r: number;
+  chi: number;
+  delta: number;
+  kappa: number;
+  phi: number;
+  xi: number;
+  tau: number;
 }
 
 export interface Vehicle {
@@ -19,12 +26,16 @@ export interface Vehicle {
   x: number;
   y: number;
   angle: number;
-  speed: number;
+  speed: number;          // current effective speed (can be < maxSpeed)
+  maxSpeed: number;       // baseline cruising speed
   type: VehicleType;
   groupId: string | null;
   pathIndex: number;
   path: { x: number; y: number }[];
   perceptionRadius: number;
+  drivingState: DrivingState;
+  yieldingFor: string | null;  // vehicle/ped id we are yielding for
+  hazardFlash: boolean;        // hazard lights blinking
   telemetry: {
     velocity: number;
     heading: number;
@@ -35,6 +46,21 @@ export interface Vehicle {
   isFree: boolean;
   joinRequestTo: string | null;
   joinState: JoinState;
+}
+
+export interface Pedestrian {
+  id: string;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  phase: "waiting" | "crossing" | "done";
+  waitTimer: number;
+  crosswalkX: number;  // start X of crosswalk
+  crosswalkY: number;  // start Y of crosswalk
+  endX: number;
+  endY: number;
+  color: string;
 }
 
 export interface AVGGroup {
@@ -49,10 +75,10 @@ export interface AVGGroup {
   showJoin: boolean;
   joinLabel: string;
   metrics: {
-    C: number;     // group contribution Σc_lk
-    P: number;     // persistence Σp_lk = Στ²/2
-    Gamma: number; // accessibility Σγ_lk = Σ(1-χ)δκ
-    T: number;     // timeliness ΣΘ_lk = Σξ/ϕ
+    C: number;
+    P: number;
+    Gamma: number;
+    T: number;
   };
 }
 
@@ -87,6 +113,7 @@ export interface TrafficLight {
 export interface SimulationState {
   tick: number;
   vehicles: Vehicle[];
+  pedestrians: Pedestrian[];
   groups: AVGGroup[];
   trafficLights: TrafficLight[];
   cpLinks: CPLink[];
@@ -95,9 +122,9 @@ export interface SimulationState {
   speed: number;
   selectedVehicleId: string | null;
   stats: {
-    ACTS: number; // Avg Contribution Total Simulation
-    APTS: number; // Avg Persistence Total Simulation
-    AATS: number; // Avg Accessibility Total Simulation
-    ATTS: number; // Avg Timeliness Total Simulation
+    ACTS: number;
+    APTS: number;
+    AATS: number;
+    ATTS: number;
   };
 }
