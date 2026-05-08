@@ -1,0 +1,62 @@
+S
+ELF-DRIVING is a rapidly evolving and cutting-edge
+field in artificial intelligence [1], [2]. With advances in
+self-driving technology, autonomous vehicles are significantly
+increasing in public spaces. It is anticipated that the majority
+of vehicles on roads would be autonomous. However, relying
+solely on decision-making capabilities of individual vehicles
+may result in issues such as delayed decisions, traffic congestion, and accidents [3], [4]. One feasible approach to address
+Received 23 January 2024; revised 8 July 2025; accepted 19 August 2025.
+Date of publication 3 October 2025; date of current version 3 November 2025.
+This work was supported in part by NSFC under Grant 62272344; in part by
+the U.S. NSF under Grant CMMI-1162482; and in part by Japan Society
+for the Promotion of Science (JSPS) KAKENHI under Grant JP25K03179.
+The Associate Editor for this article was S. Sacone. (Corresponding authors:
+Jiujun Cheng; MengChu Zhou; Zhangkai Ni.)
+Qichao Mao, Jiujun Cheng, and Zhangkai Ni are with the School of Computer Science and Technology and the Key Laboratory of Embedded System
+and Service Computing (Ministry of Education), Tongji University, Shanghai 201804, China (e-mail: 2010476@tongji.edu.cn; chengjj@tongji.edu.cn;
+zkni@tongji.edu.cn).
+MengChu Zhou and Chuanhuang Li are with the School of Information and
+Electronic Engineering, Zhejiang Gongshang University, Hangzhou 310018,
+China (e-mail: mengchu@gmail.com; chuanhuang li@zjgsu.edu.cn).
+Shangce Gao is with the Faculty of Engineering, University of Toyama,
+Toyama 930-8555, Japan (e-mail: gaosc@eng.u-toyama.ac.jp).
+This article has supplementary downloadable material available at
+https://doi.org/10.1109/TITS.2025.3605853, provided by the authors.
+Digital Object Identifier 10.1109/TITS.2025.3605853
+these potential issues is to establish a stable Autonomous
+Vehicle Group (AVG) to facilitate global self-driving in an
+open scene. An AVG refers to a set of autonomous vehicles that are nearby, exhibit similar motion patterns, and
+are interdependent and mutually influential in a localized
+autonomous driving network [5]. In open scenes with disturbances such as human vehicles, roadside obstacles, traffic
+lights, and pedestrians, effectively constructing an AVG that
+can share perception information ensures that the group’s
+movement remains stable and orderly, effectively reducing
+traffic safety issues such as blind spot collision risks and
+emergency maneuver failures, while also alleviating traffic
+congestion.
+Existing work focuses on AVGs in highway and open
+scenes [6], [7], [8], [9]. The former features a simple road
+topology with fewer disturbances, whereas the latter exhibits
+complex road topologies and various disturbances such as
+human vehicles, traffic lights, roadside obstacles, and pedestrians. Existing methods for constructing AVGs in highway
+scenes do not apply to open scenes due to these differences.
+Yuan et al. [7] formulate an AVG model and propose a semicentralized formation method for open scenes. Nevertheless,
+their approach exhibits the following issues:
+1) Failure to Consider Perception: They use stable vehicle
+communication links as the core criterion for constructing vehicle groups, assuming that all communicative
+nodes can provide effective perception. However, inherent disturbances and blind spots prevent peripheral nodes
+from fully perceiving their surroundings. They fail to
+consider the spatial complementarity of perception capabilities among vehicles, leading to inaccurate member
+selection; and
+2) Lumped-load: Their AVGs are characterized by semicentralized structures with a focus on leaders. Network
+and computing load are concentrated on leaders, and
+strong information processing ability of leaders is
+required. If a leader fails or cannot communicate with
+other group members, the vehicle group must reselect
+a leader, resulting in wastage of computational and
+network resources [10].
+To address these issues, we propose an AVG model centered on pre-assessing the viability of potential Contributed
+Perception relationships (CPs) among vehicles. As shown in
+Fig. 1, within an open scene containing dynamic obstacles
+(e.g., vehicles, pedestrians), our distributed AVGs enable mem-
