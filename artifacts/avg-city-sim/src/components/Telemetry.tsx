@@ -16,7 +16,7 @@ export function Telemetry({ state }: Props) {
   const activeLinks = state.cpLinks.filter((l) => l.chi === 1).length;
 
   return (
-    <div className="telemetry-panel">
+    <div className="telemetry-scroll"><div className="telemetry-panel">
       {/* GPS minimap */}
       <div className="telemetry-section">
         <div className="telemetry-title">GPS MAP · Open-SH</div>
@@ -149,7 +149,7 @@ export function Telemetry({ state }: Props) {
           </div>
         </div>
       )}
-    </div>
+    </div></div>
   );
 }
 
